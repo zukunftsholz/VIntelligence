@@ -138,3 +138,7 @@ python tools/triage.py export residue.json -o out/
 - 预分类与覆盖度为**启发式**提示，不替代判断。
 - 盲区目录是经验清单，非法律或伦理合规清单；涉及商标、版权与个人信息的条目须由专业人士确认。
 - 签字与答案须能追溯到当前项目的确认记录，不能沿用其他项目的决定。
+
+### 序位 3 分流出口补充
+
+余料分流遇到可跨产品复用的 Web 设计语言、组件盒模型/变体映射、动效策略或反 AI Slop 边界时，优先路由至序位 3 交换面（`web_interaction` / `DESIGN.md` / `tokens.dtcg.json` / `components.manifest.json`）；仅将单一产品专有交互细节归入 `downstream-product`。

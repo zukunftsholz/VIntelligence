@@ -54,11 +54,8 @@ def die(msg, code=2):
 
 # ---------------------------------------------------------------- gate
 def gate_problems(path):
-    V.errs.clear(); V.warns.clear()
-    with contextlib.redirect_stdout(io.StringIO()):
-        V.main(path, False)
-    problems = list(V.errs)
     d = load(path)
+    problems = list(V.validate_brand(d, strict=False)["errors"])
     meta = d.get("meta", {})
     sb = meta.get("signed_by", {})
     scale = meta.get("org_scale", "solo")
@@ -102,6 +99,8 @@ def ref_index(d):
     if it.get("differentiator", {}).get("test"): idx["intent.differentiator"] = "L0"
     for x in d.get("expression", []): idx[x["id"]] = "L3"
     for mp in d.get("media_profiles", []): idx[mp["id"]] = "PROFILE"
+    for wk, wv in d.get("web_interaction", {}).items():
+        if wv: idx["web_interaction." + wk] = "WEB"
     for fk, fv in d.get("foundations", {}).items():
         if fv: idx["foundations." + fk] = "FOUNDATION"
     ar = d.get("architecture", {})
@@ -146,12 +145,27 @@ HINTS = {
     "UNSORTED": "需人工判别（用五个判别问题）",
 }
 
+UI_SAFE_ZH = ("错误示范", "静态状态", "法律状态", "候选状态", "成功案例", "状态评估")
+
+def _has_ui_kw(text):
+    scrubbed = text
+    for safe in UI_SAFE_ZH:
+        scrubbed = scrubbed.replace(safe, "")
+    low = scrubbed.lower()
+    for k in UI_KW:
+        if k.isascii():
+            if re.search(rf"(?<![a-z0-9_-]){re.escape(k)}(?![a-z0-9_-])", low):
+                return True
+        elif k in low:
+            return True
+    return False
+
 def classify(t):
     s = t.lower()
     if any(k in s for k in NOISE_KW): return "NOISE"
-    if any(v in s for v in V.VAGUE) and not re.search(r"\d|#", s) and not any(k in s for k in UI_KW):
+    if V._match_vague(t) and not re.search(r"\d|#", s) and not _has_ui_kw(t):
         return "NOISE"
-    if any(k in s for k in UI_KW): return "UI"
+    if _has_ui_kw(t): return "UI"
     if any(k in s for k in EDIT_KW): return "EDITORIAL"
     if any(k in s for k in INTENT_KW): return "INTENT"
     if any(k in s for k in BRAND_KW): return "BRAND"
@@ -429,9 +443,8 @@ def cmd_verify(a):
             if r not in idx: errs.append(f"{k}: REF {r} 不在 brand.json")
     openi = [i for i in L["items"] if i["status"] in OPEN_STATES]
     live = [b for b in applicable_blindspots(d, L) if bs_state(L, b["id"]) == "open"]
-    V.errs.clear(); V.warns.clear()
-    with contextlib.redirect_stdout(io.StringIO()): V.main(bp, False)
-    for e in V.errs: errs.append("brand.json: " + e)
+    for e in V.validate_brand(d, strict=False)["errors"]:
+        errs.append("brand.json: " + e)
     placed = [i for i in L["items"] if i["status"] == "placed"]
     if placed and d.get("meta", {}).get("version") == L.get("core_version"):
         warns.append("已有归层内容但 brand.json 版本号未变，请升版本（minor/major）")

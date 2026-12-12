@@ -1,0 +1,67 @@
+{
+  "$description": "W3C DTCG starter tokens with Figma Variables collection/mode metadata.",
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "neutral-0": { "$value": "#FFFFFF", "$description": "Paper white" },
+      "neutral-900": { "$value": "#111315", "$description": "Primary ink" },
+      "neutral-600": { "$value": "#4B525A", "$description": "Secondary ink" },
+      "neutral-200": { "$value": "#E4E7EB", "$description": "Hairline border" },
+      "brand-600": { "$value": "#1D4ED8", "$description": "Primary brand accent (light)" },
+      "brand-300": { "$value": "#93C5FD", "$description": "Primary brand accent (dark)" }
+    },
+    "space": {
+      "$type": "dimension",
+      "sm": { "$value": "8px", "$description": "Tight internal spacing" },
+      "md": { "$value": "16px", "$description": "Default component padding and gap" },
+      "lg": { "$value": "24px", "$description": "Section rhythm" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "md": { "$value": "8px", "$description": "Default container radius" }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "$type": "color",
+      "canvas": {
+        "$value": {
+          "light": "{primitive.color.neutral-0}",
+          "dark": "{primitive.color.neutral-900}"
+        },
+        "$description": "Primary page surface",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["FRAME_FILL"] } }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "primary": {
+        "$value": {
+          "light": "{primitive.color.neutral-900}",
+          "dark": "{primitive.color.neutral-0}"
+        },
+        "$description": "Primary reading text (WCAG AA+ on canvas)",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["TEXT_FILL"] } }
+      },
+      "muted": {
+        "$value": {
+          "light": "{primitive.color.neutral-600}",
+          "dark": "{primitive.color.neutral-200}"
+        },
+        "$description": "Secondary captions and metadata",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["TEXT_FILL"] } }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "accent": {
+        "$value": {
+          "light": "{primitive.color.brand-600}",
+          "dark": "{primitive.color.brand-300}"
+        },
+        "$description": "Primary interactive emphasis",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["ALL_FILLS", "STROKE_COLOR"] } }
+      }
+    }
+  }
+}

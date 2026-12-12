@@ -201,3 +201,7 @@ flowchart LR
 
 ## 8. 总纲
 **从实物提炼可测试的规则，让组织治理解决真实的授权与协作问题，不把组织叙事当作设计的前置条件。**
+
+### 5.3 序位 3 Web 交互栈与三端契约接口
+
+在总架构中，跨产品 Web 交互契约（`web_interaction`、`DESIGN.md`、`tokens.dtcg.json`、`components.manifest.json`）位于 L2 品牌核心之外、下游产品系统之前，承接 Google Chrome MWG 基线与可选 `taste-skill` 反 Slop 约束，并作为 Human / Agent / Figma & Stitch MCP 双向互转的单一事实源接口。

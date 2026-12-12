@@ -1,6 +1,6 @@
 # VIntelligence · Brand Spine
 
-给开源社团、独立作者和公益组织做品牌规范的本地工作方法。**把项目原件和用途交给智能体，拿回能直接用的作品，以及下一位创作者能照着做的规范。** 不必先填数据表，也不必先谈企业文化。
+给开源社团、独立作者和公益组织做品牌规范的本地工作方法（定位为 Frontify 规范门户与设计令牌层的轻量开源替代；海量图库外接对象存储/DAM，非技术自助套版交由 Figma/Canva 或智能体现场出稿）。**把项目原件和用途交给智能体，拿回能直接用的作品，以及下一位创作者、Agent 与 Figma/Stitch 都能准确复用的规范。** 遵循自然设计四序位：**设计本身 → 附着内涵（可选） → Web 交互栈 → 权利规章（发布闸门）**。
 
 ## 现在就用
 
@@ -18,9 +18,9 @@
 
 ## 什么会留下来
 
-完整委托先做静态演示和模拟出版，再交付离线手册、`DESIGN.md`、CSS/DTCG 令牌和文档主题；动效按需提供。候选方案同样交付完整作品，不自动投用。原件、使用条件和例外留在可追溯位置；精简核心规则不等于删除细节。
+完整委托先做静态演示和模拟出版，再交付离线手册、`DESIGN.md`、`tokens.dtcg.json`、`tokens.css`、文档主题及可选的 `components.manifest.json`；动效按需提供。在 Web 交互层可按需协同 **Chrome Modern Web Guidance (MWG)** 与 **`taste-skill`**，确保意图、感官、体验与诚挚（反 AI Slop）四重不偏离，并支持 **Figma / Stitch MCP** 准确读取与双向无损互转。
 
-每次纠错都用同一个失败场景重试。智能体在项目内维护简短交接，只记实测有效的改法和失效条件，下一轮先复验；新能力可替换旧做法。项目经验不等于人类授权，也不会自动改全局规则。[用不同委托检验这套方法](docs/07-rehearsal.md)。
+候选方案同样交付完整作品，不自动投用；权利与许可规章在 `pilot`/`active` 投用前作为发布闸门冻结。每次纠错都用同一个失败场景重试。智能体在项目内维护简短交接，只记实测有效的改法和失效条件，下一轮先复验；[用不同委托检验这套方法](docs/07-rehearsal.md)。
 
 ## 需要时再查
 
@@ -29,6 +29,7 @@
 | 旧稿里视觉信息和解释混在一起 | [重锚定](skills/brand-anchor/SKILL.md) · [提炼](skills/brand-distill/SKILL.md) · [余料去向](skills/brand-triage/SKILL.md) |
 | 如何从实物提炼设计规范 | [工作架构](docs/01-architecture.md) · [造型参考](docs/00-design-foundations.md) · [实际案例](docs/02-cases.md) |
 | 实体、授权、印刷、产品的边界 | [组织架构](docs/04-total-architecture.md) · [媒介边界](docs/06-standards-and-media-boundary.md) · [研究底稿](research/) |
-| 核算、查档或维护已有结构化项目 | [可选本地工具](tools/README.md) |
+| 三重友好标准模板 | [DESIGN.md](templates/DESIGN.md) · [tokens.dtcg.json](templates/tokens.dtcg.json) · [components.manifest.json](templates/components.manifest.json) |
+| 核算、契约校验、查档或维护台账 | [可选本地工具](tools/README.md) |
 
-参考中的色值、字体、页数、构图和示例政策都不是项目默认值。工具只能回答「比值是多少」，不能回答「这一页是否还像这个项目」。
+参考中的色值、字体、页数、构图和示例政策都不是项目默认值。工具只能回答「比值是多少」，不能回答「这一页是否还像这个项目」。代码与模板采用 [MIT](LICENSE) 许可，文档与研究采用 [CC BY 4.0](LICENSE-DOCS) 许可。

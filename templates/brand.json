@@ -7,13 +7,23 @@
     "steward": "",
     "signed_by": {}
   },
-  "intent": {},
-  "principles": [],
   "foundations": {},
-  "identity": {},
   "assets": { "colors": [], "typefaces": [], "logos": [], "contrast_pairs": [] },
+  "identity": {},
   "expression": [],
   "media_profiles": [],
+  "intent": {},
+  "principles": [],
+  "web_interaction": {
+    "design_language": "",
+    "component_strategy": "",
+    "platform_baseline": "widely-available",
+    "companion_skills": ["modern-web-guidance", "taste-skill"],
+    "motion_profile": "",
+    "reduced_motion_fallback": "",
+    "anti_slop_refusals": []
+  },
+  "architecture": {},
   "governance": {},
   "provenance": { "sources": [], "inferred": [], "open_questions": [] }
 }

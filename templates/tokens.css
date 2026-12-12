@@ -1,0 +1,35 @@
+/* Isomorphic CSS custom properties generated from templates/tokens.dtcg.json */
+:root {
+  --primitive-color-neutral-0: #FFFFFF;
+  --primitive-color-neutral-900: #111315;
+  --primitive-color-neutral-600: #4B525A;
+  --primitive-color-neutral-200: #E4E7EB;
+  --primitive-color-brand-600: #1D4ED8;
+  --primitive-color-brand-300: #93C5FD;
+
+  --primitive-space-sm: 8px;
+  --primitive-space-md: 16px;
+  --primitive-space-lg: 24px;
+  --primitive-radius-md: 8px;
+
+  --semantic-surface-canvas: var(--primitive-color-neutral-0);
+  --semantic-ink-primary: var(--primitive-color-neutral-900);
+  --semantic-ink-muted: var(--primitive-color-neutral-600);
+  --semantic-brand-accent: var(--primitive-color-brand-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --semantic-surface-canvas: var(--primitive-color-neutral-900);
+    --semantic-ink-primary: var(--primitive-color-neutral-0);
+    --semantic-ink-muted: var(--primitive-color-neutral-200);
+    --semantic-brand-accent: var(--primitive-color-brand-300);
+  }
+}
+
+[data-theme="dark"] {
+  --semantic-surface-canvas: var(--primitive-color-neutral-900);
+  --semantic-ink-primary: var(--primitive-color-neutral-0);
+  --semantic-ink-muted: var(--primitive-color-neutral-200);
+  --semantic-brand-accent: var(--primitive-color-brand-300);
+}

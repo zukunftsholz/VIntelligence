@@ -1,0 +1,28 @@
+{
+  "$spec": "brand-spine-components/1.0",
+  "$description": "Minimal Auto Layout, Variant, and semantic token bindings for lossless Figma MCP Code-to-Canvas round-trip.",
+  "tokens_ref": "./tokens.dtcg.json",
+  "components": [
+    {
+      "name": "SurfaceCard",
+      "role": "Editorial content container",
+      "layout": {
+        "mode": "vertical",
+        "padding": "{primitive.space.md}",
+        "gap": "{primitive.space.sm}",
+        "sizing": { "horizontal": "fill", "vertical": "hug" }
+      },
+      "variants": {
+        "emphasis": ["default", "outlined"]
+      },
+      "tokens": {
+        "background": "{semantic.surface.canvas}",
+        "foreground": "{semantic.ink.primary}",
+        "radius": "{primitive.radius.md}"
+      },
+      "platform_only": {
+        "web": "Use semantic <article> or <section>; avoid decorative shadows that obscure hierarchy."
+      }
+    }
+  ]
+}

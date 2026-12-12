@@ -1,0 +1,15 @@
+Documentation, Skills, and Research License (CC BY 4.0)
+
+Unless otherwise noted, the documentation (`docs/`), portable skills (`skills/`),
+research reports (`research/`), and blindspot catalog (`catalog/`) in this
+repository are licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0).
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/
+
+Four-Way Licensing Split (for this repository itself):
+- Code & Starter Templates (`tools/`, `tests/`, `templates/`): MIT (`LICENSE`)
+- Documentation, Skills & Research (`docs/`, `skills/`, `research/`, `catalog/`): CC BY 4.0 (`LICENSE-DOCS`)
+- Fonts: Not bundled in this repository; each project declares SPDX font licenses.
+- Trademarks & Project Marks: Not bundled; project marks are governed by each project's own trademark policy and are never licensed under CC BY / CC0.

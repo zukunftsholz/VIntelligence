@@ -111,3 +111,7 @@ Ingest → Normalize → Atomize → Classify → Transform → Dedupe/Merge →
 | 虚构意图 | 信念全是修饰形容词 | 回到人确认的取舍；无依据就留空 |
 | 照抄竞品 | 与同类难以区分 | 补「异于同类的一条可测试差异」 |
 | 只有 Logo 色 | 无法决定正文用色 | 在真实底色上实测，标明新增色阶属候选建议 |
+
+## 10. 序位 3 落槽补充（Web 交互栈与三端契约）
+
+蒸馏旧手册遇到跨产品 Web 设计语言、框架/组件策略、动效物理性格或反 AI Slop 拒绝项时，不塞进 L2 品牌核心，也不盲目全部丢弃：直接落槽至 `brand.json` 的 `web_interaction`、`DESIGN.md`、`tokens.dtcg.json` 与可选 `components.manifest.json`，保持与 Figma/Stitch MCP 命名同构。

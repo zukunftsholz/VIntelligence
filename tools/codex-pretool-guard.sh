@@ -33,7 +33,7 @@ def deny(reason: str):
 
 # 1. Block reading/writing .env or secret key files (allow .env.example / .env.template / .env.sample)
 secret_patterns = [
-    r'(?<![a-z0-9_-])\.env(?:\.(?!example|sample|template)[a-z0-9_-]+)?(?![a-z0-9_-])',
+    r'(?<![a-z0-9_-])\.env(?:\.(?!(?:example|sample|template)(?![a-z0-9_.-]))[a-z0-9_.-]+|(?![a-z0-9_.-]))',
     r'\.sandbox-secrets',
     r'(?:^|[/\\"])(?:id_rsa|id_ed25519|credentials\.json|secrets\.json|\.npmrc|\.pypirc)(?:$|[/\\"])',
     r'\.(?:pem|key|p12|pfx)(?:$|[/\\"])',
