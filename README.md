@@ -30,6 +30,7 @@
 | 如何从实物提炼设计规范 | [工作架构](docs/01-architecture.md) · [造型参考](docs/00-design-foundations.md) · [实际案例](docs/02-cases.md) |
 | 实体、授权、印刷、产品的边界 | [组织架构](docs/04-total-architecture.md) · [媒介边界](docs/06-standards-and-media-boundary.md) · [研究底稿](research/) |
 | 三重友好标准模板 | [DESIGN.md](templates/DESIGN.md) · [tokens.dtcg.json](templates/tokens.dtcg.json) · [components.manifest.json](templates/components.manifest.json) |
-| 核算、契约校验、查档或维护台账 | [可选本地工具](tools/README.md) |
+| 最小可运行契约示例 | [examples/minimal](examples/minimal/)（已通过 `contract --strict`） |
+| 核算、契约校验、查档或维护台账 | [可选本地工具](tools/README.md)（Windows 运行 hook 需在 `PATH` 中提供 Git Bash） |
 
 参考中的色值、字体、页数、构图和示例政策都不是项目默认值。工具只能回答「比值是多少」，不能回答「这一页是否还像这个项目」。代码与模板采用 [MIT](LICENSE) 许可，文档与研究采用 [CC BY 4.0](LICENSE-DOCS) 许可。

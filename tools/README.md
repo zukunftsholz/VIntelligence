@@ -24,3 +24,4 @@ python -B -m unittest discover -s tests -v
 - `snapshot` 仅截 HTML 首屏，支持 `--viewport WxH`（如 `1280x720` 或 `390x844` 窄屏），浏览器失败直接报错，不再合成预览图。`compare <A.html> <B.html> -o <对照.html>` 并排嵌入两份自包含作品并禁用脚本。
 - **`build` 的输入为已审阅的交付目录**（直接调用 `build_kit.py` 同理）：仅检查七个必备文件非空并原样复制全部附件到不存在的新目录，遇隐藏文件、链接、交接或隔离件即报错。存在动效文件时须显式传 `--with-motion` 且成对出现。
 - `spine.py` 支持 `--state <path>` 按项目隔离状态遥测（默认 `.spine/state.json`）；无参数运行显示工作说明；`--format json` 输出紧凑结果。`mcp` 为可选项，提供 8 个 stdio 工具（含进程内结构化 `spine_validate`、`spine_check_contract` 与 `spine_diff_tokens`），可用 `mcp --self-test` 检查接线。
+- **Windows 环境说明**：`.codex/hooks.json` 与 `tests/test_hooks.py` 通过 `bash` 调用 `tools/codex-*.sh`。在 Windows 上运行前需安装 Git for Windows 并确保 Git Bash（如 `C:\Program Files\Git\bin`）位于 `PATH` 中且优先于未配置发行版的 `System32\bash.exe`。
