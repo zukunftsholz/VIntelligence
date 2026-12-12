@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" tools/codex-pretool-guard.sh"
+            "command": "bash tools/codex-pretool-guard.sh"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" tools/codex-stop-gate.sh"
+            "command": "bash tools/codex-stop-gate.sh"
           }
         ]
       }
