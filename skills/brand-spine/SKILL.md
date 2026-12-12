@@ -65,3 +65,14 @@ description: 从原件、旧稿或一句委托直接制作、修订和验收品�
 有写权限的制作任务，在项目工作区维护简短 `HANDOFF.md`（不塞进对外作品），只写改变下次行动的信息：当前版本与入口、决定与证据、未决边界、下次最值得做的检验。遇失败或用户纠正，当轮用同一反例重试并对比前后；确有改善才将「触发条件、改法、证据、失效条件」并入项目经验，失败则撤回。定期淘汰过期经验，保持项目经验与共享规则分离。
 
 交付前做换手试验：让未参与制作的人或独立审阅者只凭作品完成任务；无条件时自行试做并注明区别。最终交付可直接打开的作品、验证结果和确需人拍板的分歧。
+
+## 5. 验收清单（命令与预期）
+
+1. **三端契约与零漂移**：`python -B -X utf8 tools/spine.py contract <交付目录> --strict` → `errors=0 · warnings=0`（DTCG、CSS、DESIGN.md 与可选组件清单同步）。
+2. **阶段与许可门禁**：`python -B -X utf8 tools/validate.py <brand.json> --strict`（投用前加 `--release-check`）→ 退出码 `0`（`pilot/active` 时四元许可与签字完整）。
+3. **反向回流防回归**：`python -B -X utf8 tools/spine.py diff-tokens <base/tokens.dtcg.json> <incoming/tokens.dtcg.json> --brand <brand.json>` → 无未授权裸 hex 与 WCAG 对比度回退。
+4. **资产盘点与来源**：`python -B -X utf8 tools/spine.py assets scan <目录> --brand <brand.json> -o <清单.json>` → 全部图片与字体已登记，`pilot/active` 无未确认 AI 标识或 `pending_assets`。
+5. **离线自包含与断网打开**：确认 `deck-specimen.html`、`publication-specimen.html`、`brand-book.html` 无外部 `http(s)://` CDN 请求，断网可直接打开并完成键盘与明暗/高对比切换。
+6. **首屏与窄屏视觉核验**：`python -B -X utf8 tools/spine.py snapshot <交付目录> --viewport 1280x720 -o <截图目录>`（按需补 `--color-scheme dark`、`--reduced-motion`、`--print-pdf`、`390x844`）→ 实际截图无裁切、叠字或漏字。
+7. **套件打包完整性**：`python -B -X utf8 tools/spine.py build <已审阅交付目录> -o <新输出目录>`（含动效时加 `--with-motion`）→ 退出码 `0`，无隐藏文件、交接稿或隔离散文混入。
+8. **仓库回归测试**：`python -B -X utf8 -m unittest discover -s tests -v` 与 `python -B -X utf8 tools/spine.py mcp --self-test` → 全部通过且退出码 `0`。
