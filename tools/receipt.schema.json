@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "files_modified",
+    "commands_run",
+    "blockers",
+    "assumptions",
+    "caveat_dump"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "BLOCKED", "PARTIAL"]
+    },
+    "files_modified": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 260
+      }
+    },
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cmd", "exit_code"],
+        "properties": {
+          "cmd": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "exit_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "caveat_dump": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      }
+    }
+  }
+}

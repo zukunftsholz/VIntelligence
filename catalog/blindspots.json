@@ -1,0 +1,872 @@
+﻿{
+    "$spec":  "brand-spine-blindspots/2.0",
+    "note":  "盲区目录 v2.0（经 R1–R4 一手调研校准扩充）：社区/NPO/科技项目品牌常见遗漏项。applies: always | entity:\u003c关系\u003e | profile:\u003ccommunity|npo|company\u003e。lands: 答案在骨架或下游的落位。",
+    "area_order":  [
+                       "NAM",
+                       "LOGO",
+                       "COL",
+                       "TYP",
+                       "IMG",
+                       "VOI",
+                       "CMP",
+                       "MOT",
+                       "SND",
+                       "PUB",
+                       "DIG",
+                       "L0",
+                       "ENT",
+                       "GOV",
+                       "A11Y",
+                       "I18N",
+                       "OPS",
+                       "LEG"
+                   ],
+    "items":  [
+                  {
+                      "id":  "BS-L0-01",
+                      "area":  "L0",
+                      "q":  "对照样张，有没有苦难摆拍、羞辱式挽留、恐吓配色或与已确认要求冲突的内容？",
+                      "why":  "直接排查图文中的误导与操弄风险",
+                      "lands":  "相关 IMG/VOI 规则、产品交接或已有 intent.refusals",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-L0-02",
+                      "area":  "L0",
+                      "q":  "遮住项目名，样张上还有哪些能复用的识别特征？",
+                      "why":  "检验去掉名称后能否辨认原件的设计特征",
+                      "lands":  "LOGO、TYP、CMP 规则或已有 intent.differentiator",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-L0-03",
+                      "area":  "L0",
+                      "q":  "在首要使用场景里，读者能找到需要的内容和下一步吗？",
+                      "why":  "核对阅读顺序与信息层级",
+                      "lands":  "CMP 规则、expression 或已有 intent.audiences",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-L0-04",
+                      "area":  "L0",
+                      "q":  "读者会把候选当成定稿，或把社区作品当成官方发布吗？",
+                      "why":  "防止误用与误认",
+                      "lands":  "VOI 规则、署名样例或已有 principles[].not_that",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-NAM-01",
+                      "area":  "NAM",
+                      "q":  "名称的大小写、缩写、读音以及是否允许简称，有没有明确规定？",
+                      "why":  "名称是最高频的品牌接触点",
+                      "lands":  "identity.NAM",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-NAM-02",
+                      "area":  "NAM",
+                      "q":  "主要语言里的名称写法（译名/音译/不翻译）是什么？",
+                      "why":  "社区品牌天然多语言",
+                      "lands":  "identity.NAM",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-NAM-03",
+                      "area":  "NAM",
+                      "q":  "域名、代码托管组织与社媒账号的命名是否一致、是否已占位？",
+                      "why":  "账号与域名被抢注难以挽回",
+                      "lands":  "identity.NAM",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-NAM-04",
+                      "area":  "NAM",
+                      "q":  "名称是否做过冲突检索？商标注册地域与状态如何？",
+                      "why":  "后期改名成本极高",
+                      "lands":  "governance.trademark",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-NAM-05",
+                      "area":  "NAM",
+                      "q":  "图形标志（symbol）、字标（wordmark）与正文品牌词是否分别定了本地化策略（如 Mozilla 禁译 Term 型 vs Wikipedia 官方本地化字标并入商标型）？",
+                      "why":  "混为一谈会导致地方社区自行音译破坏识别，或把多语种项目锁死在单一拉丁字形",
+                      "lands":  "identity.NAM + identity.LOGO + governance.trademark",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-LOGO-01",
+                      "area":  "LOGO",
+                      "q":  "标识在方形/圆形头像、16px favicon 与 PWA maskable 图标中心安全区中如何使用？有无专用小尺寸与安全区母版？",
+                      "why":  "缺安全区母版会被 OS 圆形/水滴裁切削掉字标",
+                      "lands":  "identity.LOGO + assets.logos(maskable)",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-LOGO-02",
+                      "area":  "LOGO",
+                      "q":  "单色 currentColor SVG、反白、深浅底三类版本是否齐全（含 GitHub README 明暗双图模板与 forced-colors 降级）？",
+                      "why":  "缺单色/反白版会在暗色 README 或 Windows 高对比模式下隐身",
+                      "lands":  "identity.LOGO + assets.logos + media_profiles.web",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-LOGO-03",
+                      "area":  "LOGO",
+                      "q":  "标识与名称的组合（横版/竖版锁定）及物理印刷最小尺寸（mm）是否明确？",
+                      "why":  "背书、联名与纸质出版物的前提",
+                      "lands":  "identity.LOGO",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-LOGO-04",
+                      "area":  "LOGO",
+                      "q":  "历史旧标识如何处置：退役日期与遗留物料迁移期是什么？",
+                      "why":  "新旧长期并存会稀释识别",
+                      "lands":  "identity.LOGO / architecture.lifecycle",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-LOGO-05",
+                      "area":  "LOGO",
+                      "q":  "社区免审批二创是否使用独立「社区开放标」或 CC0 吉祥物（如 Debian Open Use Logo / Ferris），而非允许擅改受限主商标？",
+                      "why":  "放任擅改主商标有裸许可风险；独立开放标或吉祥物可兼顾商标保护与社区创作",
+                      "lands":  "identity.LOGO + assets.logos(community-open) + architecture.entities",
+                      "applies":  [
+                                      "entity:community-open",
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-COL-01",
+                      "area":  "COL",
+                      "q":  "印刷色是否经四色色域检验，给出设备无关 CIELAB 或绑定具体 ICC Profile（如 FOGRA51 / CGATS21_CRPC6）的人工审定映射，而非裸 CMYK 或付费 Pantone？",
+                      "why":  "裸 CMYK 随 ICC 偏色；2022 后 Adobe 移除预装 Pantone 会给社区制造付费墙",
+                      "lands":  "assets.colors[].print_ref + media_profiles.print",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-COL-02",
+                      "area":  "COL",
+                      "q":  "品牌主/辅色是否同时给出浅底与暗底锚点（或最小 Option 色阶），并经 WCAG 2.2 对比度实算达标（≥ 4.5:1 文本 / ≥ 3:1 大字与图形）？",
+                      "why":  "单值 hex 无法通吃浅暗双模（Wikimedia ADR 08 / Docusaurus 实证）；对比度无解须在建档期回流改 L2",
+                      "lands":  "assets.colors(dark_hex / contrast_pairs) + governance.accessibility_floor",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-COL-03",
+                      "area":  "COL",
+                      "q":  "主色与辅色对色觉障碍者是否可区分，且不单靠颜色传递关键信息（WCAG 1.4.1）？",
+                      "why":  "无障碍与图表、印刷底线",
+                      "lands":  "identity.COL + governance.accessibility_floor",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-COL-04",
+                      "area":  "COL",
+                      "q":  "各色的面积占比（识别性比例）是否定义？",
+                      "why":  "面积比例比单一色值更决定辨识度",
+                      "lands":  "identity.COL / assets.colors[].share",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-TYP-01",
+                      "area":  "TYP",
+                      "q":  "字体许可是否允许免费再分发、Web 嵌入、PDF/X 与 EPUB 嵌字、周边印刷及商用？",
+                      "why":  "PDF/X 强制嵌字，商业桌面字体许可墙会阻塞社区出版",
+                      "lands":  "assets.typefaces[].license + identity.TYP",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-TYP-02",
+                      "area":  "TYP",
+                      "q":  "非拉丁文字（中日韩/阿拉伯/天城文等）后备族及纸质长文衬线/宋体槽位是否锁定？",
+                      "why":  "不锁定会导致下游分会与印刷端各自选字，长出影子品牌",
+                      "lands":  "identity.TYP + assets.typefaces",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-TYP-03",
+                      "area":  "TYP",
+                      "q":  "在无法装字体的环境（邮件、办公幻灯）用什么系统安全替代字体？",
+                      "why":  "常见于日常对外沟通",
+                      "lands":  "identity.TYP",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-TYP-04",
+                      "area":  "TYP",
+                      "q":  "所选开源字体是否以精确 SPDX ID 登记（区分 OFL-1.1-RFN 与 OFL-1.1-no-RFN、Apache-2.0），评估 RFN 对 Web 子集化的改名约束，并排除非 DFSG 许可（如 UFL 1.0）？",
+                      "why":  "修改含 RFN 的字体文件不可沿用原名；非 DFSG 字体会阻断开源发行版打包",
+                      "lands":  "assets.typefaces[].license + governance.assets_license.fonts",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:company"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-01",
+                      "area":  "IMG",
+                      "q":  "拍摄或展示真人（尤其受益人与活动参与者）时，尊严与知情同意规则是什么？",
+                      "why":  "公益伦理与多国肖像/人格权底线",
+                      "lands":  "identity.IMG + downstream-ops(同意记录)",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-02",
+                      "area":  "IMG",
+                      "q":  "生成式 AI 在图像与文案中的使用边界和披露要求是什么（含核心标识确权与概念插画标注）？",
+                      "why":  "涉及信任与版权确权风险（USCO 2025 确认纯 AI 无版权）",
+                      "lands":  "identity.IMG + identity.VOI + governance.assets_license",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-IMG-03",
+                      "area":  "IMG",
+                      "q":  "图片来源与授权（社区投稿/开放图库/TASL 署名要求）如何规定？",
+                      "why":  "防止版权纠纷",
+                      "lands":  "identity.IMG + governance.assets_license.content",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-04",
+                      "area":  "IMG",
+                      "q":  "图像与插画如何署名社区贡献者或摄影师？",
+                      "why":  "保证归因透明与社区认可",
+                      "lands":  "identity.IMG",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-05",
+                      "area":  "IMG",
+                      "q":  "拍摄受益人、弱势群体或未成年人时，有无可核验的尊严红线（禁俯拍、禁伤病侵入特写、禁扭曲摆拍、演员代演须明示）？",
+                      "why":  "抽象口号无法验收，须转为可判定的机位与披露规则（Dóchas/Bond）",
+                      "lands":  "identity.IMG + intent.refusals",
+                      "applies":  [
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-06",
+                      "area":  "IMG",
+                      "q":  "真人肖像的「随时撤回知情同意权」与开源内容许可（如 CC 4.0 不可撤销且不涵盖第三方肖像权）的冲突如何隔离？",
+                      "why":  "受益人照片按 CC 公开后无法法理撤回且易侵害肖像权/GDPR，须排除出 CC 许可并设撤下 SLA",
+                      "lands":  "governance.assets_license.content + identity.IMG + downstream-ops",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-07",
+                      "area":  "IMG",
+                      "q":  "涉敏人物、未成年人或匿名受访者影像发布前，是否强制剥离 GPS/设备 EXIF 元数据并同步做声像身份脱敏？",
+                      "why":  "只打码人脸而保留经纬度仍会暴露行踪，违背 Do No Harm",
+                      "lands":  "identity.IMG + downstream-ops(发布前清单)",
+                      "applies":  [
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-08",
+                      "area":  "IMG",
+                      "q":  "线下会议、黑客松等社区活动是否有现场拍摄告知、可视化拒绝标识（如红/绿挂绳或贴纸）及事后撤图联系人？",
+                      "why":  "入场公告不等同于公开传播同意，缺退出机制会损害社区成员隐私",
+                      "lands":  "expression(活动配方) + downstream-ops(活动运营)",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-09",
+                      "area":  "IMG",
+                      "q":  "若允许概念插画使用生成式 AI，是否同时要求人眼可见标注与机器可读溯源凭证（C2PA 2.2 / CAWG），并声明自有素材的 AI 训练偏好信号？",
+                      "why":  "口头说明难以核验，C2PA 正成为溯源基线，宜由 L4 统一引用",
+                      "lands":  "identity.IMG + governance.external_standards(C2PA/CAWG)",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-IMG-10",
+                      "area":  "IMG",
+                      "q":  "公益与纪实影像发布时，是否强制附带具体地域、时间与当地主体行动的语境图注，禁用泛化库存图拼接？",
+                      "why":  "脱离语境易制造苦难奇观与刻板印象，掩盖当地行动者主体性",
+                      "lands":  "identity.IMG + expression(年报/募资配方)",
+                      "applies":  [
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-01",
+                      "area":  "VOI",
+                      "q":  "面对不同受众（贡献者/捐赠者/媒体/受益人），语气哪里不变、哪里调整？",
+                      "why":  "区分恒定声音与场景音量",
+                      "lands":  "identity.VOI",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-02",
+                      "area":  "VOI",
+                      "q":  "安全事件、争议或道歉时的对外沟通语气底线是什么？（漏洞披露与应急流程归 SECURITY.md / downstream-ops）",
+                      "why":  "守住危机沟通信任，同时避免把安全工程 SOP 写入品牌核心",
+                      "lands":  "identity.VOI(流程归 downstream-ops)",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-03",
+                      "area":  "VOI",
+                      "q":  "包容性语言（称谓、代词、去偏见术语）有无规则，且与行为准则（CoC）一致？",
+                      "why":  "维护社区安全感；CoC 处分制度本身归 downstream-ops",
+                      "lands":  "identity.VOI",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-04",
+                      "area":  "VOI",
+                      "q":  "每种主要语言各有一对真实的「这样说/不这样说」句子吗？术语表里哪些词不翻译？",
+                      "why":  "语气规范须覆盖所有主要语言",
+                      "lands":  "identity.VOI + exports_to_editorial",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "solo"
+                  },
+                  {
+                      "id":  "BS-VOI-05",
+                      "area":  "VOI",
+                      "q":  "对政治、地缘等敏感议题，品牌的公开立场与沉默原则是什么？",
+                      "why":  "提前界定，避免临时被动表态",
+                      "lands":  "intent.refusals / governance",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-06",
+                      "area":  "VOI",
+                      "q":  "用生成式 AI 起草或润色对外官方文案/文档时，是否规定具名人类复核责任与披露条件？",
+                      "why":  "防止 AI 幻觉与注水文案损害公信力（代码 LLM 提交政策归 downstream-ops）",
+                      "lands":  "identity.VOI + governance",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-VOI-07",
+                      "area":  "VOI",
+                      "q":  "募资与影响报告文案对资金使用与成效的表述，是否禁止绝对化承诺（如「100%直达一线」）并要求核心数据直链公开报表？",
+                      "why":  "将透明落成可验证的文案约束，防范虚假募捐风险",
+                      "lands":  "identity.VOI + intent.promise",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-CMP-01",
+                      "area":  "CMP",
+                      "q":  "有无一句话可描述的版式「签名动作」，且能耐受印刷出血公差与封面法定元信息（ISSN 右上角、ISBN 条码静音区）？",
+                      "why":  "脆弱的贴边签名会被裁切或 ISSN 破坏",
+                      "lands":  "identity.CMP + expression(封面配方)",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-MOT-01",
+                      "area":  "MOT",
+                      "q":  "若有动效签名，是否满足 ≤ 3 次/秒闪烁底线并配对静态/`prefers-reduced-motion` 替代方案？",
+                      "why":  "WCAG 2.2 AA 不含 2.3.3（AAA），须显式叠加并给出静态等价方案",
+                      "lands":  "identity.MOT + governance.accessibility_floor",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-SND-01",
+                      "area":  "SND",
+                      "q":  "播客、视频或活动是否需要声音标识或音乐使用规则？",
+                      "why":  "声音接触点常被遗漏",
+                      "lands":  "identity.SND",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-PUB-01",
+                      "area":  "PUB",
+                      "q":  "编辑文体与多文种排版是否已在 L4 登记**有序外部标准引用栈**（如项目→组织补充→CMOS 18th / GB/T 15834 / CLREQ）与受控偏离表（含强审降级条件）？",
+                      "why":  "无优先级栈会引发多标准冲突；抄进 L2 会撑破规则预算",
+                      "lands":  "governance.external_standards + governance.deviations",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-PUB-02",
+                      "area":  "PUB",
+                      "q":  "纸质与数字出版物是否明确持久化标识符策略（ISBN 按形态分赋、连续出版物 ISSN、DOI、仓库 CITATION.cff）与贡献者归因（CRediT 14 角色）？",
+                      "why":  "避免 PDF/EPUB/平装误用同一 ISBN，保证开源科研产出可规范引用",
+                      "lands":  "media_profiles.print + media_profiles.digital-pub + media_profiles.tech-docs",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-PUB-03",
+                      "area":  "PUB",
+                      "q":  "对外 PDF 与电子书是否规定 PDF/UA-1/2、EPUB 3.3 + EPUB Accessibility 1.1（及纯黑 K100 / 3mm 出血）生产预检要求？",
+                      "why":  "避免交稿前无法靠自动加标签补救，或四色黑印糊小字",
+                      "lands":  "media_profiles.print + media_profiles.digital-pub + governance.accessibility_floor",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "club"
+                  },
+                  {
+                      "id":  "BS-PUB-04",
+                      "area":  "PUB",
+                      "q":  "是否明确第三方书籍、报告或教程封面禁用本组织标识的规定与标准非背书免责句（参考 Linux Foundation 做法）？",
+                      "why":  "防止独立出版物被误认为官方背书",
+                      "lands":  "governance.trademark + exports_to_editorial",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-DIG-01",
+                      "area":  "DIG",
+                      "q":  "社媒头像/封面与链接分享预览图（Open Graph `og:image` / `og:site_name`）是否有品牌级配方与模板？",
+                      "why":  "高曝光数字触点",
+                      "lands":  "expression + media_profiles.web",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-DIG-02",
+                      "area":  "DIG",
+                      "q":  "代码托管组织主页、项目 README 与文档站（Docusaurus/MkDocs/Hugo/Sphinx）是否以可执行 CSS 变量/令牌包/预设主题发布品牌，而不只发 PDF？",
+                      "why":  "开源志愿者很少翻 PDF 查色值，可执行包配 Stylelint 更能防漂移",
+                      "lands":  "media_profiles.web + exports_to_product.advisory",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:company"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-DIG-03",
+                      "area":  "DIG",
+                      "q":  "资产交付格式与可编辑源文件（参考 CNCF 18+ 变体矢量库）在哪里托管？如何按代码/商标拆分许可（避免令牌包误用 GPL 或封闭协议）？",
+                      "why":  "拿不到源文件会引发重画；传染性或排他性令牌许可会阻断下游接入",
+                      "lands":  "assets + governance.assets_license.code_tokens",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-DIG-04",
+                      "area":  "DIG",
+                      "q":  "向产品设计系统导出时，是否附带「反暗黑模式下游门禁契约」（禁隐私/捐赠默认预勾选、同意与拒绝视觉对等、取消不难于加入）？",
+                      "why":  "防止 L0 拒绝清单在募资页或 Cookie 弹窗被架空（FTC/EDPB 03/2022/DSA Art.25）",
+                      "lands":  "exports_to_product.hard + intent.refusals",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-ENT-01",
+                      "area":  "ENT",
+                      "q":  "官方分会/附属组织（`affiliated`）的命名模式、书面授权协议、质量控制与撤销机制是否完备（不得设为免审批）？",
+                      "why":  "商标法要求持标人监管被许可方质量，免审批分会构成裸许可风险（Wikimedia/CC/OSMF 实证）",
+                      "lands":  "architecture.entities(affiliated) + governance.trademark",
+                      "applies":  [
+                                      "entity:affiliated",
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-ENT-02",
+                      "area":  "ENT",
+                      "q":  "赞助商与捐赠者如何露出（等权并置、单色同步）？哪些资助方与拒绝清单冲突？",
+                      "why":  "界定资金与价值观边界",
+                      "lands":  "architecture.entities(cobrand) + governance",
+                      "applies":  [
+                                      "entity:cobrand",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-ENT-03",
+                      "area":  "ENT",
+                      "q":  "孵化/托管项目是否解耦了「法律背书/命名权」与「视觉继承深度」（视觉计划 `core` vs 伞状 House-of-Brands `none`），且归档时保留商标托管防抢注？",
+                      "why":  "CNCF/Apache/OpenSSF 表明托管项目可保持独立视觉，且归档不可弃标致抢注",
+                      "lands":  "architecture.entities(endorsed) + architecture.lifecycle",
+                      "applies":  [
+                                      "entity:endorsed",
+                                      "entity:independent"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-ENT-04",
+                      "area":  "ENT",
+                      "q":  "生态/认证徽章（`badged`，如 Powered by / Certified / DPG）的自声明与审计撤销规则是否独立定义？",
+                      "why":  "满足生态关联需求，同时防止冒充官方",
+                      "lands":  "architecture.entities(badged) + governance.trademark",
+                      "applies":  [
+                                      "entity:badged",
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-ENT-05",
+                      "area":  "ENT",
+                      "q":  "个人贡献者徽章/头衔、软件分叉改名阈值（实质未修改 vs 功能分叉）与年会/区域活动子标识是否明确边界？",
+                      "why":  "这三类是高频身份混淆源",
+                      "lands":  "governance.trademark + governance.usage_gates + architecture.entities",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-01",
+                      "area":  "GOV",
+                      "q":  "代码/文档的开源许可与品牌商标许可的隔离声明（如 Apache-2.0 §6 式条款）是否写明？",
+                      "why":  "代码可 fork 不等于名称与标识可用",
+                      "lands":  "governance.assets_license + governance.trademark",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-02",
+                      "area":  "GOV",
+                      "q":  "遇到冒用或仇恨/欺诈团体使用标识时，统一举报邮箱、撤销权与响应流程由谁负责？",
+                      "why":  "无统一流程会引发社区内耗或成员私自维权",
+                      "lands":  "governance.trademark + architecture.processes.exception",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-03",
+                      "area":  "GOV",
+                      "q":  "许可申请是否明确「超时未回复 = 默示拒绝」，并为高频社区协作配 Quick License 自助报备双通道？",
+                      "why":  "堵住逾期默许漏洞，同时降低 steward 审批瓶颈（CNCF/Mastodon/Wikimedia）",
+                      "lands":  "architecture.processes.exception + governance.usage_gates",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-04",
+                      "area":  "GOV",
+                      "q":  "steward 缺位或离职时由谁接任？变更与版本历史是否公开、重大修订是否公示 ≥ 14–30 天？",
+                      "why":  "防单点故障，避免 Wikimedia 2020 / Rust 2023 式信任危机",
+                      "lands":  "meta.steward + governance.decision + architecture.processes.rfc",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-05",
+                      "area":  "GOV",
+                      "q":  "受限主商标/Logo 是否避免套用 CC BY/CC0，改由可撤销商标政策授权（或 Debian 双标分轨）？",
+                      "why":  "CC 官方明文反对对商标/Logo 用不可撤销 CC 许可，否则易触发裸许可与商标权丧失",
+                      "lands":  "governance.assets_license.marks + governance.trademark",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-06",
+                      "area":  "GOV",
+                      "q":  "品牌工具包与仓库内的矢量、位图、字体与文档是否按 SPDX 与 REUSE 3.3（`.license` / `REUSE.toml` + `LicenseRef-*`）做文件级标注？",
+                      "why":  "防止品牌 Logo 被仓库根目录 MIT/CC-BY 许可误覆盖",
+                      "lands":  "governance.external_standards(REUSE 3.3) + governance.assets_license",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:company"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-07",
+                      "area":  "GOV",
+                      "q":  "是否明文区分「0 态名义合理使用」（如批评/评测/`X for 品牌`）与须书面许可的场景（商业周边/募资/含商标域名），并要求商业周边披露捐赠比例？",
+                      "why":  "保护合法言论（参考 EFF），同时防范借公益品牌违规募资或商业牟利",
+                      "lands":  "governance.trademark + governance.usage_gates",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-08",
+                      "area":  "GOV",
+                      "q":  "核心识别资产（Logo、吉祥物、主视觉图形）是否明文禁止由生成式 AI 直接产出？",
+                      "why":  "主流法域对纯 AI 产出不予版权保护，存在无法确权与侵权风险",
+                      "lands":  "governance.assets_license.marks + identity.LOGO / identity.IMG",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-GOV-09",
+                      "area":  "GOV",
+                      "q":  "行为准则（`CODE_OF_CONDUCT.md`）、项目治理（`GOVERNANCE.md`）、安全响应（`SECURITY.md`）与代码 LLM 政策是否与品牌系统显式切分？",
+                      "why":  "防止层级污染；仅留 L0 拒绝、L2 包容/诚实文案、L4 严重违规撤销商标授权三条窄接口",
+                      "lands":  "governance(边界声明;正文归 downstream-ops)",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-A11Y-01",
+                      "area":  "A11Y",
+                      "q":  "是否区分法定无障碍基准（Section 508 / EN 301 549 v3.2.1 / EAA）与自选前沿（WCAG 2.2 AA + SC 2.3.3 AAA），并禁用无障碍浮层（Overlays）替代源码合规？",
+                      "why":  "避免错引未定稿 WCAG 3.0 或误信浮层插件，明确设计系统合规不等于页面合规",
+                      "lands":  "governance.accessibility_floor + governance.external_standards",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-A11Y-02",
+                      "area":  "A11Y",
+                      "q":  "品牌物料（图片、视频、PDF、EPUB）的替代文本（alt-text）、字幕与阅读顺序要求是什么？",
+                      "why":  "品牌物料同样须满足无障碍要求",
+                      "lands":  "governance.accessibility_floor + media_profiles",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-A11Y-03",
+                      "area":  "A11Y",
+                      "q":  "印刷物料的最小字号（如正文 ≥ 12pt / Logo ≥ 10mm，参考 GOV.UK Print）与对比要求是什么？",
+                      "why":  "线下印刷可读性常被忽略",
+                      "lands":  "governance.accessibility_floor + media_profiles.print",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-I18N-01",
+                      "area":  "I18N",
+                      "q":  "RTL（阿语/希伯来语等）语境下，版式流向、锁定右置与方向性图标如何镜像，并明文禁止水平翻转图形标识与照片？",
+                      "why":  "翻转 Logo 破坏商标一致，翻转照片/时钟/对勾/媒体图标违背通用认知（Wikimedia Codex BiDi）",
+                      "lands":  "identity.LOGO + identity.CMP(CSS/HTML BiDi 工程归 downstream-product)",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-I18N-02",
+                      "area":  "I18N",
+                      "q":  "多语言品牌资产目录、术语表与模板是否统一采用 IETF BCP 47 语言标签（含脚本子标签如 zh-Hans/zh-Hant），并委托 Unicode CLDR 处理日期/数字/复数？",
+                      "why":  "自造语言码会破坏工具链，日期与复数规则属外部标准不应手写进品牌规范",
+                      "lands":  "governance.external_standards(BCP 47/CLDR) + assets",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-OPS-01",
+                      "area":  "OPS",
+                      "q":  "周边制作与印厂采购的环保/劳工伦理是否有基本原则？（具体供应链审核归 downstream-ops，不入 L2/L3）",
+                      "why":  "体现组织底线，同时避免采购合规污染品牌层",
+                      "lands":  "intent.refusals(若为底线) + downstream-ops(采购合规)",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-OPS-02",
+                      "area":  "OPS",
+                      "q":  "活动物料（胸牌、横幅、幻灯模板）是否有标准表达配方？",
+                      "why":  "线下活动是高频品牌曝光场景",
+                      "lands":  "expression",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-OPS-03",
+                      "area":  "OPS",
+                      "q":  "年报与募资/捐赠页的叙事与影像规则是什么？",
+                      "why":  "决定公益信任与资金入口",
+                      "lands":  "expression + identity.IMG",
+                      "applies":  [
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-OPS-04",
+                      "area":  "OPS",
+                      "q":  "志愿者证书与致谢物的品牌化规则是什么？",
+                      "why":  "明确对贡献者的规范致谢",
+                      "lands":  "expression",
+                      "applies":  [
+                                      "profile:community",
+                                      "profile:npo"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-OPS-05",
+                      "area":  "OPS",
+                      "q":  "捐赠页与年报配方是否强制挂载公开财务/透明度入口（如 Open Collective 实时账本、审计年报/Form 990），并将审计与税务合规留在财务制度？",
+                      "why":  "让透明在入口可见，同时不把会计科目与 Form 990 合规塞进品牌规范",
+                      "lands":  "expression(募资/年报配方) + downstream-ops(财务合规)",
+                      "applies":  [
+                                      "profile:npo",
+                                      "profile:community"
+                                  ],
+                      "min_scale":  "community"
+                  },
+                  {
+                      "id":  "BS-LEG-01",
+                      "area":  "LEG",
+                      "q":  "现存旧物料、旧站点与旧文档有哪些？迁移或下线期限是什么？",
+                      "why":  "遗留物料若无期限会长期并存",
+                      "lands":  "architecture.lifecycle / governance.sunset",
+                      "applies":  [
+                                      "always"
+                                  ],
+                      "min_scale":  "community"
+                  }
+              ]
+}

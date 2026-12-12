@@ -1,0 +1,16 @@
+# Project-scoped Codex CLI configuration (0-friction execution)
+# Model slug is injected dynamically via `-m` by tools/codex-sprint.sh (never hardcoded here).
+personality = "none"
+
+developer_instructions = """
+Follow the task contract directly and verify all changes with real tests or executable checks.
+Keep edits tightly scoped to requested deliverables without touching unrelated files.
+Never write defensive disclaimer comments, apologies, or meta-commentary into source code or tests.
+"""
+
+# Compatibility note (Codex CLI 0.174.0+):
+# `features.request_permissions_tool = false` is kept commented out by default because
+# tools/codex-sprint.sh passes `--approve-for-me` on initial `codex exec` runs and
+# relies on Guardian + .codex/hooks.json for deterministic guardrails.
+# [features]
+# request_permissions_tool = false

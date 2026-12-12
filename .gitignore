@@ -1,0 +1,26 @@
+.codex/tmp/
+.codex-quarantine/
+/tmp/codex-quarantine/
+*.log
+
+.spine/
+
+# Project inputs, editions, review exports and local integration tests
+/examples/
+/projects/
+/out/
+/VIntelligence-texts*.txt
+/tools/make_demo_core.py
+/tests/test_delivery.py
+HANDOFF.md
+quarantined-ai-prose.md
+visual-anchors.json
+
+# Local artifacts
+/(3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*

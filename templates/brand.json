@@ -1,0 +1,19 @@
+{
+  "$spec": "brand-spine/3.0",
+  "meta": {
+    "name": "",
+    "org_scale": "solo",
+    "lifecycle_state": "candidate",
+    "steward": "",
+    "signed_by": {}
+  },
+  "intent": {},
+  "principles": [],
+  "foundations": {},
+  "identity": {},
+  "assets": { "colors": [], "typefaces": [], "logos": [], "contrast_pairs": [] },
+  "expression": [],
+  "media_profiles": [],
+  "governance": {},
+  "provenance": { "sources": [], "inferred": [], "open_questions": [] }
+}
