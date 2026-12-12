@@ -1,0 +1,67 @@
+{
+  "$description": "Minimal W3C DTCG tokens for Kestrel Press (fictional independent zine press).",
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "paper": { "$value": "#FBFBF9", "$description": "Uncoated warm paper" },
+      "ink": { "$value": "#141619", "$description": "Primary carbon ink" },
+      "slate": { "$value": "#4B5563", "$description": "Secondary metadata ink" },
+      "rule": { "$value": "#D6D8DC", "$description": "Hairline divider" },
+      "rust-700": { "$value": "#9A3412", "$description": "Primary editorial accent (light)" },
+      "amber-300": { "$value": "#FDBA74", "$description": "Primary editorial accent (dark)" }
+    },
+    "space": {
+      "$type": "dimension",
+      "sm": { "$value": "8px", "$description": "Tight internal spacing" },
+      "md": { "$value": "16px", "$description": "Default component padding and gap" },
+      "lg": { "$value": "24px", "$description": "Section rhythm" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "md": { "$value": "4px", "$description": "Subtle print-inspired corner radius" }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "$type": "color",
+      "canvas": {
+        "$value": {
+          "light": "{primitive.color.paper}",
+          "dark": "{primitive.color.ink}"
+        },
+        "$description": "Primary page surface",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["FRAME_FILL"] } }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "primary": {
+        "$value": {
+          "light": "{primitive.color.ink}",
+          "dark": "{primitive.color.paper}"
+        },
+        "$description": "Primary reading text (WCAG AA+ on canvas)",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["TEXT_FILL"] } }
+      },
+      "muted": {
+        "$value": {
+          "light": "{primitive.color.slate}",
+          "dark": "{primitive.color.rule}"
+        },
+        "$description": "Secondary captions and issue numbers",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["TEXT_FILL"] } }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "accent": {
+        "$value": {
+          "light": "{primitive.color.rust-700}",
+          "dark": "{primitive.color.amber-300}"
+        },
+        "$description": "Primary interactive and colophon emphasis",
+        "$extensions": { "com.figma": { "collection": "Semantic", "scopes": ["ALL_FILLS", "STROKE_COLOR"] } }
+      }
+    }
+  }
+}

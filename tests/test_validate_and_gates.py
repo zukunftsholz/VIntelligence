@@ -161,3 +161,8 @@ class ValidateAndGatesTest(unittest.TestCase):
         res = validate.validate_contract(ed, strict=True)
         self.assertFalse(res["ok"])
         self.assertTrue(any("数值与 tokens.dtcg.json 漂移" in e for e in res["errors"]))
+
+    def test_minimal_example_contract_passes_strict(self):
+        res = validate.validate_contract(ROOT / "examples/minimal", strict=True)
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["errors"], [])

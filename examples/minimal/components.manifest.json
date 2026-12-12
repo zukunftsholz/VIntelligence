@@ -1,0 +1,28 @@
+{
+  "$spec": "brand-spine-components/1.0",
+  "$description": "Minimal component contract for Kestrel Press IssueCard.",
+  "tokens_ref": "./tokens.dtcg.json",
+  "components": [
+    {
+      "name": "IssueCard",
+      "role": "Zine issue summary container",
+      "layout": {
+        "mode": "vertical",
+        "padding": "{primitive.space.md}",
+        "gap": "{primitive.space.sm}",
+        "sizing": { "horizontal": "fill", "vertical": "hug" }
+      },
+      "variants": {
+        "emphasis": ["default", "featured"]
+      },
+      "tokens": {
+        "background": "{semantic.surface.canvas}",
+        "foreground": "{semantic.ink.primary}",
+        "radius": "{primitive.radius.md}"
+      },
+      "platform_only": {
+        "web": "Use semantic <article>; separate issues with a 1px hairline rule instead of drop shadows."
+      }
+    }
+  ]
+}
